@@ -1,7 +1,12 @@
-// usage: node main.ts  (writes entry.txt to MAKEFUN_OUTPUT_DIR)
-import { writeFileSync, mkdirSync } from "node:fs";
-const line = "Grandma refuses reading glasses — she holds the menu at arm's length and says the prices look smaller that way.";
-const dir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-mkdirSync(dir, { recursive: true });
-writeFileSync(dir + "/entry.txt", line + "\n");
-console.log(line);
+// usage: node main.ts — prints the one-liner and saves it as entry.txt
+import fs from "node:fs";
+import path from "node:path";
+const joke = [
+  "Grandma will not wear reading glasses;",
+  "she just holds the menu farther off",
+  "and swears the prices shrink with distance.",
+].join(" ");
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+fs.mkdirSync(outDir, { recursive: true });
+fs.writeFileSync(path.join(outDir, "entry.txt"), joke + "\n", "utf8");
+process.stdout.write(joke + "\n");
